@@ -80,6 +80,7 @@ jobs:
           import android.webkit.JavascriptInterface;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
+          import android.webkit.WebChromeClient;
           import android.webkit.WebResourceRequest;
           import android.webkit.WebSettings;
           public class MainActivity extends Activity {
@@ -92,7 +93,9 @@ jobs:
             }
             @Override public void onCreate(Bundle b) {
               super.onCreate(b);
-              web=new WebView(this); setContentView(web);
+              web=new WebView(this);
+            setContentView(web);
+            web.setWebChromeClient(new WebChromeClient());
               WebSettings s=web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
               web.addJavascriptInterface(new Bridge(),"Android");
               web.setWebViewClient(new WebViewClient() {
